@@ -473,6 +473,7 @@ Mappins is a community platform that allows users to share and edit location inf
 - All comments must be written in English
 - Follow established code style guide
 - Use meaningful variable and function names
+- Use NestJS framework for backend services
 
 #### 5.1.2 Package Management
 

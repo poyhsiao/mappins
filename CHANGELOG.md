@@ -24,6 +24,13 @@ Author: Kim Hsiao
 - Unit tests for frontend stores (mapStore and locationStore)
 - Unit tests for shared utilities
 - Test scripts for all packages
+- Basic test files for mobile and desktop applications
+- NestJS framework migration for all backend services
+- DTOs and entities for user service
+- NestJS modules structure for all services
+- Comprehensive test suites for all services
+- Scripts for automated NestJS structure generation
+- Validation and verification scripts for NestJS structure
 
 ### Updated
 
@@ -38,6 +45,11 @@ Author: Kim Hsiao
 - Fixed code formatting issues with Prettier
 - Completed Task 1.1 - Environment Setup in tasks.md
 - Enhanced test configuration and added test files for verification
+- Migrated all backend services from Express to NestJS framework
+- Updated documentation to reflect NestJS usage instead of Express
+- Updated package.json dependencies for all services to use NestJS
+- Updated all service module structures to follow NestJS conventions
+- Enhanced TypeScript configuration to support NestJS decorators and metadata
 
 ### Fixed
 
@@ -50,3 +62,8 @@ Author: Kim Hsiao
 - Fixed GitHub Actions CI/CD pipeline errors (#17295486741, #17295486746)
 - Corrected package name filters in test scripts
 - Added missing test files for mobile and desktop applications
+- Fixed glob patterns in lint-staged configuration
+- Added missing source code files for all backend services
+- Updated shared-utils package.json with build script
+- Resolved dependency issues with NestJS packages
+- Fixed module resolution issues in TypeScript configuration

@@ -81,15 +81,15 @@ Mappins follows a microservices architecture with the following components:
 #### 2.2.2 Backend (Microservices)
 
 - API Gateway: Nginx
-- User Service: Port 3001
-- Location Service: Port 3002
-- Version Control Service: Port 3003
-- Blog Service: Port 3004
-- Social Service: Port 3005
-- File Service: Port 3006
-- Search Service: Port 3007
-- Admin Service: Port 3008
-- Chat Service: Port 3009
+- User Service: Port 3001 (NestJS v11.1.6)
+- Location Service: Port 3002 (NestJS v11.1.6)
+- Version Control Service: Port 3003 (NestJS v11.1.6)
+- Blog Service: Port 3004 (NestJS v11.1.6)
+- Social Service: Port 3005 (NestJS v11.1.6)
+- File Service: Port 3006 (NestJS v11.1.6)
+- Search Service: Port 3007 (NestJS v11.1.6)
+- Admin Service: Port 3008 (NestJS v11.1.6)
+- Chat Service: Port 3009 (NestJS v11.1.6)
 
 #### 2.2.3 Data Layer
 

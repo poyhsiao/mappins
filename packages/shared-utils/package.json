@@ -1,10 +1,11 @@
 {
-  "name": "shared-utils",
+  "name": "@mappins/shared-utils",
   "version": "1.0.0",
   "description": "Shared utilities for Mappins platform",
   "author": "Kim Hsiao",
   "license": "MIT",
   "scripts": {
+    "build": "tsc",
     "test": "bun test"
   },
   "devDependencies": {
