@@ -47,3 +47,6 @@ Author: Kim Hsiao
 - Updated Bun setup action version in CI pipeline
 - Fixed workspace configuration in package.json
 - Added specific test scripts for all workspace packages
+- Fixed GitHub Actions CI/CD pipeline errors (#17295486741, #17295486746)
+- Corrected package name filters in test scripts
+- Added missing test files for mobile and desktop applications
