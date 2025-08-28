@@ -51,6 +51,15 @@ The development of Mappins will incorporate Behavior-Driven Development practice
 - Sprint review: End of each sprint
 - Retrospective: End of each sprint
 
+### 2.4 Framework Migration
+
+The development of Mappins will incorporate a migration from Express to NestJS framework:
+
+- Domain-Driven Design approach with NestJS modules
+- Behavior-Driven Development practices for testing
+- Microservices architecture with NestJS implementation patterns
+- Dependency injection and modular design principles
+
 ## 3. MVP Phase Planning
 
 ### 3.1 MVP Scope
@@ -183,18 +192,53 @@ The MVP for Mappins will include:
 - [ ] Conduct user acceptance testing
 - [ ] Deploy to production
 
-## 4. Phase 2 Planning
+## 13. Framework Migration to NestJS
 
-### 4.1 Phase 2 Scope
+### 13.1 Migration Overview
 
-Phase 2 will include:
+All backend microservices will be migrated from Express to NestJS framework to improve code maintainability, scalability, and align with modern backend development practices.
 
-1. Advanced community features (comments, likes, following)
-2. Personal blog functionality
-3. Mobile application implementation
-4. Enhanced search capabilities
+### 13.2 Migration Tasks
 
-### 4.2 Phase 2 Task Breakdown
+#### Task 13.1: Foundation Setup
+
+- [ ] Update package.json dependencies to use NestJS instead of Express
+- [ ] Install required NestJS packages for all services
+- [ ] Create basic NestJS structure for one service (User Service as pilot)
+- [ ] Update Docker configuration for NestJS
+
+#### Task 13.2: User Service Migration (Pilot)
+
+- [ ] Convert User Service to NestJS
+- [ ] Create NestJS controllers with proper decorators
+- [ ] Convert services to NestJS providers with dependency injection
+- [ ] Create modules to organize components
+- [ ] Implement DTOs for request/response validation
+- [ ] Test User Service functionality to ensure parity
+
+#### Task 13.3: Remaining Services Migration
+
+- [ ] Apply the same migration pattern to Location Service
+- [ ] Apply the same migration pattern to Version Control Service
+- [ ] Apply the same migration pattern to Blog Service
+- [ ] Apply the same migration pattern to Social Service
+- [ ] Apply the same migration pattern to File Service
+- [ ] Apply the same migration pattern to Search Service
+- [ ] Apply the same migration pattern to Admin Service
+- [ ] Apply the same migration pattern to Chat Service
+- [ ] Ensure inter-service communication remains intact
+
+#### Task 13.4: Documentation Updates
+
+- [ ] Update Requirements Specification Document
+- [ ] Update System Design Document
+- [ ] Update Product Requirements Document
+- [ ] Update Task Planning Document
+- [ ] Update README.md
+
+## 14. Future Enhancements
+
+### 14.1 Phase 2 Planning
 
 #### Sprint 5: Community Features
 

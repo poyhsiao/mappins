@@ -81,6 +81,7 @@ The primary users of Mappins include:
 - All code comments must be in English
 - Sensitive data must be stored in .env or .yaml files
 - Must follow DDD and BDD development methodologies
+- Must use NestJS framework for backend services
 
 ### 2.5 Assumptions and Dependencies
 

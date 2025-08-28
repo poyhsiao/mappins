@@ -31,7 +31,9 @@
       "@middleware/*": ["./middleware/*"],
       "@config/*": ["./config/*"],
       "@types/*": ["./types/*"]
-    }
+    },
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
