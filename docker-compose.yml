@@ -18,7 +18,6 @@ services:
       - ./nginx/conf.d:/etc/nginx/conf.d
     depends_on:
       - web-app
-      - admin-panel
       - user-service
       - location-service
       - version-service
@@ -38,17 +37,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
-    environment:
-      - NODE_ENV=production
-    networks:
-      - mappins-network
-
-  admin-panel:
-    build: 
-      context: ./frontend/admin
-      dockerfile: Dockerfile
-    ports:
-      - "3100:3100"
     environment:
       - NODE_ENV=production
     networks:

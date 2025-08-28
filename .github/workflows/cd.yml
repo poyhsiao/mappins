@@ -30,11 +30,10 @@ jobs:
       - name: Build and push Docker images
         run: |
           echo "Building Docker images..."
-          # Build images for each service
-          # docker-compose build
-          # Push images to registry
+          docker-compose build
           echo "Pushing Docker images..."
-          # docker push your-registry/your-image:tag
+          # Uncomment the following line when ready to push to Docker Hub
+          # docker-compose push
 
   # Deploy to Staging
   deploy-staging:

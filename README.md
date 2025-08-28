@@ -104,16 +104,7 @@ mappins/
 
 2. Install dependencies:
    ```bash
-   # For frontend web
-   cd frontend/web
-   bun install
-
-   # For frontend mobile
-   cd frontend/mobile
-   bun install
-
-   # For frontend desktop
-   cd frontend/desktop
+   # Install all dependencies
    bun install
    ```
 

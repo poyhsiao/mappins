@@ -6,9 +6,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "bun --filter mappins-web dev",
-    "build": "bun --filter mappins-web build",
-    "test": "bun --filter mappins-web test",
+    "dev": "bun --filter '*' dev",
+    "build": "bun --filter '*' build",
+    "test": "bun --filter '*' test",
+    "test:all": "bun test",
     "lint": "bun eslint . --ext .ts,.tsx",
     "lint:fix": "bun eslint . --ext .ts,.tsx --fix",
     "format": "bun prettier --write .",
