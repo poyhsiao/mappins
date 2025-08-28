@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
@@ -59,8 +59,14 @@ jobs:
       - name: Run unit tests for web application
         run: bun test:web
 
+      - name: Run unit tests for mobile application
+        run: bun test:mobile
+
+      - name: Run unit tests for desktop application
+        run: bun test:desktop
+
       - name: Run unit tests for shared utilities
-        run: bun --filter shared-utils test
+        run: bun test:shared-utils
 
   # Build Test
   build-test:
@@ -71,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 

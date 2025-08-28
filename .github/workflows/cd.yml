@@ -32,8 +32,7 @@ jobs:
           echo "Building Docker images..."
           docker-compose build
           echo "Pushing Docker images..."
-          # Uncomment the following line when ready to push to Docker Hub
-          # docker-compose push
+          docker-compose push
 
   # Deploy to Staging
   deploy-staging:

@@ -11,6 +11,9 @@
     "test": "bun --filter '*' test",
     "test:all": "bun test",
     "test:web": "bun --filter mappins-web test",
+    "test:mobile": "bun --filter mobile test",
+    "test:desktop": "bun --filter desktop test",
+    "test:shared-utils": "bun --filter shared-utils test",
     "lint": "bun eslint . --ext .ts,.tsx",
     "lint:fix": "bun eslint . --ext .ts,.tsx --fix",
     "format": "bun prettier --write .",
@@ -41,7 +44,9 @@
     "bun": ">=1.0.0"
   },
   "workspaces": [
-    "frontend/*",
+    "frontend/web",
+    "frontend/mobile",
+    "frontend/desktop",
     "backend",
     "backend/services/*",
     "packages/*"

@@ -38,3 +38,12 @@ Author: Kim Hsiao
 - Fixed code formatting issues with Prettier
 - Completed Task 1.1 - Environment Setup in tasks.md
 - Enhanced test configuration and added test files for verification
+
+### Fixed
+
+- Fixed GitHub Actions CI/CD pipeline errors (#17295270152, #17295270153)
+- Enabled Docker image push in CD pipeline
+- Removed non-existent frontend/admin service reference from docker-compose.yml
+- Updated Bun setup action version in CI pipeline
+- Fixed workspace configuration in package.json
+- Added specific test scripts for all workspace packages
