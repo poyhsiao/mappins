@@ -29,3 +29,4 @@ Author: Kim Hsiao
 - Updated documentation files (requirements.md, design.md, prd.md, tasks.md) to reflect Bun usage
 - Updated CI/CD pipeline configuration to use Bun
 - Updated test scripts to use Bun
+- Completed Task 1.1 - Environment Setup in tasks.md
