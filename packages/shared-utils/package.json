@@ -1,0 +1,28 @@
+{
+  "name": "@mappins/shared-utils",
+  "version": "1.0.0",
+  "description": "Shared utilities for Mappins platform",
+  "author": "Kim Hsiao",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "bun test",
+    "lint": "bun eslint src --ext ts --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "bun eslint src --ext ts --fix"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.11",
+    "@typescript-eslint/eslint-plugin": "8.0.1",
+    "@typescript-eslint/parser": "8.0.1",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

@@ -1,0 +1,299 @@
+# Docker Compose Configuration
+# Version: 1.0.0
+# Created: 2025-08-28
+# Updated: 2025-08-28
+# Author: Kim Hsiao
+
+version: '3.8'
+
+services:
+  # API Gateway
+  nginx:
+    image: nginx:1.29.1-alpine
+    ports: 
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+    depends_on:
+      - web-app
+      - admin-panel
+      - user-service
+      - location-service
+      - version-service
+      - blog-service
+      - social-service
+      - file-service
+      - search-service
+      - admin-service
+      - chat-service
+    networks:
+      - mappins-network
+
+  # Frontend Applications
+  web-app:
+    build: 
+      context: ./frontend/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - mappins-network
+
+  admin-panel:
+    build: 
+      context: ./frontend/admin
+      dockerfile: Dockerfile
+    ports:
+      - "3100:3100"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - mappins-network
+
+  # Microservices
+  user-service:
+    build: 
+      context: ./backend/services/user-service
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/users
+      - REDIS_URL=redis://redis:6379/0
+      - JWT_SECRET=your-jwt-secret-key
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - mappins-network
+
+  location-service:
+    build: 
+      context: ./backend/services/location-service
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/locations
+      - MEILISEARCH_URL=http://meilisearch:7700
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+      - meilisearch
+    networks:
+      - mappins-network
+
+  version-service:
+    build: 
+      context: ./backend/services/version-service
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/versions
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+    networks:
+      - mappins-network
+
+  blog-service:
+    build: 
+      context: ./backend/services/blog-service
+      dockerfile: Dockerfile
+    ports:
+      - "3004:3004"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/blogs
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+    networks:
+      - mappins-network
+
+  social-service:
+    build: 
+      context: ./backend/services/social-service
+      dockerfile: Dockerfile
+    ports:
+      - "3005:3005"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/social
+      - REDIS_URL=redis://redis:6379/1
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - mappins-network
+
+  file-service:
+    build: 
+      context: ./backend/services/file-service
+      dockerfile: Dockerfile
+    ports:
+      - "3006:3006"
+    environment:
+      - MINIO_URL=http://minio:9000
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/files
+      - NODE_ENV=production
+    depends_on:
+      - minio
+      - postgres
+    networks:
+      - mappins-network
+
+  search-service:
+    build: 
+      context: ./backend/services/search-service
+      dockerfile: Dockerfile
+    ports:
+      - "3007:3007"
+    environment:
+      - MEILISEARCH_URL=http://meilisearch:7700
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/search
+      - NODE_ENV=production
+    depends_on:
+      - meilisearch
+      - postgres
+    networks:
+      - mappins-network
+
+  admin-service:
+    build: 
+      context: ./backend/services/admin-service
+      dockerfile: Dockerfile
+    ports:
+      - "3008:3008"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/admin
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+    networks:
+      - mappins-network
+
+  chat-service:
+    build: 
+      context: ./backend/services/chat-service
+      dockerfile: Dockerfile
+    ports:
+      - "3009:3009"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/chat
+      - REDIS_URL=redis://redis:6379/2
+      - RABBITMQ_URL=amqp://rabbitmq:5672
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    networks:
+      - mappins-network
+
+  # Supporting Services
+  postgres:
+    image: postgres:17.6
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mappins
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mappins-network
+
+  redis:
+    image: redis:8.2-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - mappins-network
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.16.0
+    ports:
+      - "7700:7700"
+    environment:
+      - MEILI_MASTER_KEY=masterKey123
+      - MEILI_ENV=production
+    volumes:
+      - meilisearch_data:/meili_data
+    networks:
+      - mappins-network
+
+  minio:
+    image: minio/minio:RELEASE.2025-07-23T15-54-02Z
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin123
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - mappins-network
+
+  rabbitmq:
+    image: rabbitmq:4.1.3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin123
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - mappins-network
+
+  # Monitoring Services
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus
+      - prometheus_data:/prometheus
+    networks:
+      - mappins-network
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - mappins-network
+
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:v1.8.0
+    ports:
+      - "9100:9100"
+    networks:
+      - mappins-network
+
+volumes:
+  postgres_data:
+  redis_data:
+  meilisearch_data:
+  minio_data:
+  rabbitmq_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  mappins-network:
+    driver: bridge

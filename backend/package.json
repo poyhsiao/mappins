@@ -1,0 +1,49 @@
+{
+  "name": "mappins-backend",
+  "version": "1.0.0",
+  "description": "Backend services for Mappins - Map Information Sharing Platform",
+  "author": "Kim Hsiao",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun build",
+    "start": "bun run dist/index.js",
+    "dev": "bun --watch src/index.ts",
+    "test": "bun test",
+    "lint": "bun eslint src --ext ts --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "bun eslint src --ext ts --fix"
+  },
+  "dependencies": {
+    "express": "4.19.2",
+    "cors": "2.8.5",
+    "helmet": "7.1.0",
+    "dotenv": "16.4.5",
+    "pg": "8.12.0",
+    "redis": "4.7.0",
+    "amqplib": "0.10.4",
+    "jsonwebtoken": "9.0.2",
+    "bcryptjs": "2.4.3",
+    "joi": "17.13.3",
+    "winston": "3.14.2",
+    "axios": "1.7.4",
+    "uuid": "10.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/cors": "2.8.17",
+    "@types/node": "20.14.11",
+    "@types/pg": "8.11.6",
+    "@types/redis": "4.0.11",
+    "@types/amqplib": "0.10.5",
+    "@types/jsonwebtoken": "9.0.6",
+    "@types/bcryptjs": "2.4.6",
+    "@types/uuid": "10.0.0",
+    "@typescript-eslint/eslint-plugin": "8.0.1",
+    "@typescript-eslint/parser": "8.0.1",
+    "concurrently": "8.2.2",
+    "nodemon": "3.1.4",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

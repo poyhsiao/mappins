@@ -1,0 +1,41 @@
+{
+  "name": "blog-service",
+  "version": "1.0.0",
+  "description": "Blog service for Mappins - Map Information Sharing Platform",
+  "author": "Kim Hsiao",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "bun run dist/index.js",
+    "dev": "bun --watch src/index.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "express": "4.19.2",
+    "cors": "2.8.5",
+    "helmet": "7.1.0",
+    "dotenv": "16.4.5",
+    "pg": "8.12.0",
+    "redis": "4.7.0",
+    "winston": "3.14.2",
+    "uuid": "10.0.0",
+    "@mappins/shared-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/cors": "2.8.17",
+    "@types/node": "20.14.11",
+    "@types/pg": "8.11.6",
+    "@types/redis": "4.0.11",
+    "@types/uuid": "10.0.0",
+    "@typescript-eslint/eslint-plugin": "8.0.1",
+    "@typescript-eslint/parser": "8.0.1",
+    "concurrently": "8.2.2",
+    "nodemon": "3.1.4",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

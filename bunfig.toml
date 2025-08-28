@@ -1,0 +1,27 @@
+[install]
+# Default registry to use when installing packages
+registry = "https://registry.npmjs.org/"
+
+# Cache directory for packages
+cache = "~/.bun/install/cache"
+
+[run]
+# Allow access to system environment variables
+allow-env = true
+
+# Allow access to the filesystem
+allow-run = true
+
+# Allow access to the network
+allow-net = true
+
+[test]
+# Enable test runner
+enable = true
+
+# Default test directory
+root = "test"
+
+[dev]
+# Enable hot reloading
+hot = true

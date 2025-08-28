@@ -1,0 +1,12 @@
+packages:
+  # Frontend applications
+  - 'frontend/web'
+  - 'frontend/mobile'
+  - 'frontend/desktop'
+  
+  # Backend services
+  - 'backend'
+  - 'backend/services/*'
+  
+  # Shared packages (if any)
+  - 'packages/*'

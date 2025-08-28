@@ -1,0 +1,31 @@
+# Changelog
+
+Version: 1.0.0
+Created: 2025-08-28
+Updated: 2025-08-28
+Author: Kim Hsiao
+
+## [1.0.0] - 2025-08-28
+
+### Added
+- Initial project structure
+- README.md with project overview and setup instructions
+- CHANGELOG.md for tracking changes
+- .gitignore file
+- .editorconfig for consistent coding styles
+- .env.example for environment variables
+- Docker Compose configuration
+- Basic directory structure for frontend, backend, docs, and scripts
+- Bun runtime environment configuration
+- Bun workspace setup for frontend and backend
+- ESLint and Prettier code quality tools
+- GitHub Actions CI/CD pipeline configuration
+
+### Updated
+- Replaced pnpm with Bun as the package manager and runtime environment
+- Updated all package.json files to use Bun scripts
+- Created Dockerfiles for all services using Bun
+- Updated README.md to reflect Bun usage
+- Updated documentation files (requirements.md, design.md, prd.md, tasks.md) to reflect Bun usage
+- Updated CI/CD pipeline configuration to use Bun
+- Updated test scripts to use Bun
