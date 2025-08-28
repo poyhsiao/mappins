@@ -10,6 +10,7 @@
     "build": "bun --filter '*' build",
     "test": "bun --filter '*' test",
     "test:all": "bun test",
+    "test:web": "bun --filter mappins-web test",
     "lint": "bun eslint . --ext .ts,.tsx",
     "lint:fix": "bun eslint . --ext .ts,.tsx --fix",
     "format": "bun prettier --write .",

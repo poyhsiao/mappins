@@ -8,6 +8,7 @@ Author: Kim Hsiao
 ## [1.0.0] - 2025-08-28
 
 ### Added
+
 - Initial project structure
 - README.md with project overview and setup instructions
 - CHANGELOG.md for tracking changes
@@ -20,8 +21,12 @@ Author: Kim Hsiao
 - Bun workspace setup for frontend and backend
 - ESLint and Prettier code quality tools
 - GitHub Actions CI/CD pipeline configuration
+- Unit tests for frontend stores (mapStore and locationStore)
+- Unit tests for shared utilities
+- Test scripts for all packages
 
 ### Updated
+
 - Replaced pnpm with Bun as the package manager and runtime environment
 - Updated all package.json files to use Bun scripts
 - Created Dockerfiles for all services using Bun
@@ -29,4 +34,7 @@ Author: Kim Hsiao
 - Updated documentation files (requirements.md, design.md, prd.md, tasks.md) to reflect Bun usage
 - Updated CI/CD pipeline configuration to use Bun
 - Updated test scripts to use Bun
+- Fixed ESLint configuration for proper Node.js and browser environment handling
+- Fixed code formatting issues with Prettier
 - Completed Task 1.1 - Environment Setup in tasks.md
+- Enhanced test configuration and added test files for verification
