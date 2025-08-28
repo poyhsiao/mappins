@@ -32,17 +32,23 @@ app.use('/api/users', userRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'OK', service: 'user-service', timestamp: new Date().toISOString() });
+  res
+    .status(200)
+    .json({
+      status: 'OK',
+      service: 'user-service',
+      timestamp: new Date().toISOString(),
+    });
 });
 
 // Connect to services
 connectDatabase()
   .then(() => logger.info('Database connected successfully'))
-  .catch((error) => logger.error('Database connection failed:', error));
+  .catch(error => logger.error('Database connection failed:', error));
 
 connectRedis()
   .then(() => logger.info('Redis connected successfully'))
-  .catch((error) => logger.error('Redis connection failed:', error));
+  .catch(error => logger.error('Redis connection failed:', error));
 
 // Error handling middleware
 app.use(errorHandler);

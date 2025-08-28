@@ -92,6 +92,7 @@ Follow the conventional commit format:
 - `chore:` for maintenance tasks
 
 Example:
+
 ```
 feat: add user authentication service
 

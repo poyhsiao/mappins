@@ -1,9 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -36,9 +33,9 @@ module.exports = {
           warning: '#f59e0b',
           error: '#ef4444',
           info: '#3b82f6',
-        }
-      }
+        },
+      },
     },
   },
   plugins: [],
-}
+};

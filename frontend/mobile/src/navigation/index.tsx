@@ -31,7 +31,8 @@ function TabNavigator() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
-          let iconName: React.ComponentProps<typeof MaterialIcons>['name'] = 'map';
+          let iconName: React.ComponentProps<typeof MaterialIcons>['name'] =
+            'map';
 
           if (route.name === 'Map') {
             iconName = 'map';
@@ -58,24 +59,28 @@ function TabNavigator() {
 }
 
 // Main Navigator
-export default function Navigation({ colorScheme }: { colorScheme: ColorSchemeName }) {
+export default function Navigation({
+  colorScheme,
+}: {
+  colorScheme: ColorSchemeName;
+}) {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen 
-          name="Main" 
-          component={TabNavigator} 
-          options={{ headerShown: false }} 
+        <Stack.Screen
+          name="Main"
+          component={TabNavigator}
+          options={{ headerShown: false }}
         />
-        <Stack.Screen 
-          name="LocationEditor" 
-          component={LocationEditorScreen} 
-          options={{ title: 'Edit Location' }} 
+        <Stack.Screen
+          name="LocationEditor"
+          component={LocationEditorScreen}
+          options={{ title: 'Edit Location' }}
         />
-        <Stack.Screen 
-          name="BlogEditor" 
-          component={BlogEditorScreen} 
-          options={{ title: 'Edit Blog' }} 
+        <Stack.Screen
+          name="BlogEditor"
+          component={BlogEditorScreen}
+          options={{ title: 'Edit Blog' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

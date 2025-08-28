@@ -15,10 +15,10 @@ const api = {
   sendMessage: (message: string) => {
     ipcRenderer.send('message', message);
   },
-  
+
   onMessage: (callback: (data: any) => void) => {
     ipcRenderer.on('message', (_, data) => callback(data));
-  }
+  },
 };
 
 // Use `contextBridge` APIs to expose Electron APIs to

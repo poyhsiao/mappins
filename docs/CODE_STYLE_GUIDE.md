@@ -41,6 +41,7 @@ All files should include version information at the top:
 - Use descriptive names
 
 Examples:
+
 - `user-service/`
 - `map-view.tsx`
 - `database-config.ts`
@@ -52,6 +53,7 @@ Examples:
 - Boolean variables should start with `is`, `has`, or `can`
 
 Examples:
+
 - `userName`
 - `getUserById()`
 - `isActive`
@@ -64,6 +66,7 @@ Examples:
 - Use descriptive names
 
 Examples:
+
 - `UserService`
 - `MapView`
 - `LocationEditor`
@@ -74,6 +77,7 @@ Examples:
 - Use descriptive names
 
 Examples:
+
 - `MAX_RETRY_ATTEMPTS`
 - `DEFAULT_PAGE_SIZE`
 
@@ -86,6 +90,7 @@ Examples:
 - Sort imports alphabetically within each group
 
 Example:
+
 ```typescript
 // External imports
 import express from 'express';
@@ -155,6 +160,7 @@ const distance = 2 * Math.asin(Math.sqrt(a));
 - Provide meaningful error messages to users
 
 Example:
+
 ```typescript
 try {
   const user = await userService.getUserById(id);
@@ -176,6 +182,7 @@ try {
 - Keep tests focused and isolated
 
 Example:
+
 ```typescript
 describe('UserService', () => {
   describe('getUserById', () => {

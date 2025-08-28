@@ -22,6 +22,7 @@ Mappins is a community platform based on maps that allows users to share and edi
 ## Tech Stack
 
 ### Frontend
+
 - Web: React 18.3.1 + TypeScript + Vite
 - Mobile: React Native 0.75.2 + Expo 51.0.20
 - Desktop: Electron + React
@@ -32,6 +33,7 @@ Mappins is a community platform based on maps that allows users to share and edi
 - i18n: React i18next (Traditional Chinese/Simplified Chinese/English)
 
 ### Backend (Microservices)
+
 - API Gateway: Nginx
 - User Service: Port 3001
 - Location Service: Port 3002
@@ -44,12 +46,14 @@ Mappins is a community platform based on maps that allows users to share and edi
 - Chat Service: Port 3009
 
 ### Data Layer
+
 - PostgreSQL 16.4 (Main database)
 - Redis 7.2.5 (Cache & Session)
 - MeiliSearch 1.10.1 (Search engine)
 - MinIO RELEASE.2025-08-06T01-26-25Z (File storage)
 
 ### Infrastructure
+
 - Docker Compose
 - Prometheus 2.54.0 (Monitoring)
 - Grafana 11.2.0 (Visualization)
@@ -97,18 +101,21 @@ mappins/
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd mappins
    ```
 
 2. Install dependencies:
+
    ```bash
    # Install all dependencies
    bun install
    ```
 
 3. Set up environment variables:
+
    ```bash
    cp .env.example .env
    # Edit .env with your configuration
@@ -124,22 +131,26 @@ mappins/
 This project uses GitHub Actions for continuous integration and continuous deployment:
 
 ### CI Pipeline
+
 - Runs on every push to `main` and `develop` branches
 - Runs on every pull request to `main` and `develop` branches
 - Performs code quality checks (linting, formatting, type checking)
 - Runs unit tests
 
 ### CD Pipeline
+
 - Runs on every push to `main` branch
 - Builds and pushes Docker images
 - Deploys to staging environment
 - Deploys to production environment (manual trigger)
 
 ### Configuration
+
 - CI workflow: `.github/workflows/ci.yml`
 - CD workflow: `.github/workflows/cd.yml`
 
 ### Secrets Required
+
 - `DOCKERHUB_USERNAME`: Docker Hub username
 - `DOCKERHUB_TOKEN`: Docker Hub access token
 

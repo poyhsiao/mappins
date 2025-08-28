@@ -26,11 +26,13 @@ export const getUserById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const user = await userService.getUserById(id);
-    
+
     if (!user) {
-      return res.status(404).json({ status: 'error', message: 'User not found' });
+      return res
+        .status(404)
+        .json({ status: 'error', message: 'User not found' });
     }
-    
+
     res.status(200).json({ status: 'success', data: user });
   } catch (error) {
     logger.error('Error getting user by ID:', error);
@@ -56,11 +58,13 @@ export const updateUser = async (req: Request, res: Response) => {
     const { id } = req.params;
     const userData = req.body;
     const user = await userService.updateUser(id, userData);
-    
+
     if (!user) {
-      return res.status(404).json({ status: 'error', message: 'User not found' });
+      return res
+        .status(404)
+        .json({ status: 'error', message: 'User not found' });
     }
-    
+
     res.status(200).json({ status: 'success', data: user });
   } catch (error) {
     logger.error('Error updating user:', error);
@@ -73,12 +77,16 @@ export const deleteUser = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const result = await userService.deleteUser(id);
-    
+
     if (!result) {
-      return res.status(404).json({ status: 'error', message: 'User not found' });
+      return res
+        .status(404)
+        .json({ status: 'error', message: 'User not found' });
     }
-    
-    res.status(200).json({ status: 'success', message: 'User deleted successfully' });
+
+    res
+      .status(200)
+      .json({ status: 'success', message: 'User deleted successfully' });
   } catch (error) {
     logger.error('Error deleting user:', error);
     res.status(500).json({ status: 'error', message: 'Failed to delete user' });

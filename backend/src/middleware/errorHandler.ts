@@ -1,56 +1,36 @@
-// Error Handling Middleware
-// Version: 1.0.0
-// Created: 2025-08-28
-// Updated: 2025-08-28
-// Author: Kim Hsiao
-
 import { Request, Response, NextFunction } from 'express';
-import { logger } from '@utils/logger';
+import logger from '../utils/logger';
 
-// Generic error interface
-interface AppError extends Error {
-  statusCode?: number;
-  isOperational?: boolean;
+interface ErrorResponse {
+  message: string;
+  status: number;
+  stack?: string;
 }
 
-// Error handling middleware
-export const errorHandler = (
-  err: AppError,
+const errorHandler = (
+  err: any,
   req: Request,
   res: Response,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   next: NextFunction
-) => {
+): void => {
+  const errorResponse: ErrorResponse = {
+    message: err.message || 'Internal Server Error',
+    status: err.status || 500,
+  };
+
   // Log error
   logger.error(err);
-  
-  // Default error status
-  err.statusCode = err.statusCode || 500;
-  err.isOperational = err.isOperational || false;
-  
-  // Operational errors (trusted errors)
-  if (err.isOperational) {
-    return res.status(err.statusCode).json({
-      status: 'error',
-      message: err.message,
-    });
+
+  // Include stack trace in development
+  if (process.env.NODE_ENV === 'development') {
+    errorResponse.stack = err.stack;
   }
-  
-  // Programming or other unknown errors
-  return res.status(500).json({
-    status: 'error',
-    message: 'Something went wrong!',
+
+  res.status(errorResponse.status).json({
+    success: false,
+    error: errorResponse,
   });
 };
 
-// 404 handler
-export const notFoundHandler = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  const error: AppError = new Error(`Can't find ${req.originalUrl} on this server!`);
-  error.statusCode = 404;
-  error.isOperational = true;
-  
-  next(error);
-};
+export default errorHandler;

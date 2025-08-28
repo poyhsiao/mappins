@@ -11,7 +11,11 @@ function runCommand(command) {
     const output = execSync(command, { encoding: 'utf8', cwd: process.cwd() });
     return { success: true, output };
   } catch (error) {
-    return { success: false, error: error.message, output: error.stdout || error.stderr };
+    return {
+      success: false,
+      error: error.message,
+      output: error.stdout || error.stderr,
+    };
   }
 }
 

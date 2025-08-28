@@ -4,15 +4,15 @@
 module.exports = {
   hooks: {
     // This hook is called after a package is installed
-    afterAllResolved: (lockfile) => {
+    afterAllResolved: lockfile => {
       // You can modify the lockfile here if needed
       return lockfile;
     },
-    
+
     // This hook is called before a package is installed
-    readPackage: (pkg) => {
+    readPackage: pkg => {
       // You can modify the package.json of a package before it's installed
       return pkg;
-    }
-  }
+    },
+  },
 };

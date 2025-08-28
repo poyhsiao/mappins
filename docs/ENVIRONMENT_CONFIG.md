@@ -16,6 +16,7 @@ All environment-specific settings, URLs, port numbers, environment variables, pr
 The `.env` file should be used for simple key-value configurations. An example file [`.env.example`](../.env.example) is provided in the project root.
 
 Example:
+
 ```env
 # Database
 POSTGRES_HOST=localhost
@@ -35,6 +36,7 @@ REDIS_DB=0
 For more complex configurations, YAML files should be used. These files should be placed in the `config/` directory of each service.
 
 Example `config/database.yaml`:
+
 ```yaml
 development:
   host: localhost
@@ -85,13 +87,14 @@ Production environment settings should be optimized for performance and security
 All required environment variables should be validated at application startup.
 
 Example:
+
 ```typescript
 const requiredEnvVars = [
   'POSTGRES_HOST',
   'POSTGRES_PORT',
   'POSTGRES_USER',
   'POSTGRES_PASSWORD',
-  'POSTGRES_DB'
+  'POSTGRES_DB',
 ];
 
 for (const envVar of requiredEnvVars) {
@@ -137,12 +140,13 @@ API settings should include:
 Environment variables for Docker containers should be defined in `docker-compose.yml` files.
 
 Example:
+
 ```yaml
 services:
   user-service:
     build: ./backend/services/user-service
     ports:
-      - "3001:3001"
+      - '3001:3001'
     environment:
       - DATABASE_URL=postgresql://postgres:password@postgres:5432/users
       - REDIS_URL=redis://redis:6379/0

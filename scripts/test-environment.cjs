@@ -12,7 +12,11 @@ function runCommand(command) {
     const output = execSync(command, { encoding: 'utf8', cwd: process.cwd() });
     return { success: true, output };
   } catch (error) {
-    return { success: false, error: error.message, output: error.stdout || error.stderr };
+    return {
+      success: false,
+      error: error.message,
+      output: error.stdout || error.stderr,
+    };
   }
 }
 
@@ -24,7 +28,10 @@ const dockerComposeCheck = runCommand('docker-compose config');
 if (dockerComposeCheck.success) {
   console.log('✅ Docker Compose configuration is valid');
 } else {
-  console.error('❌ Docker Compose configuration is invalid:', dockerComposeCheck.error);
+  console.error(
+    '❌ Docker Compose configuration is invalid:',
+    dockerComposeCheck.error
+  );
 }
 
 console.log('');
@@ -59,7 +66,10 @@ if (pnpmList.success) {
     }
   });
 } else {
-  console.error('❌ pnpm workspace is not configured correctly:', pnpmList.error);
+  console.error(
+    '❌ pnpm workspace is not configured correctly:',
+    pnpmList.error
+  );
 }
 
 console.log('');
@@ -78,7 +88,9 @@ if (eslintCheck.success) {
 // Check Prettier
 const prettierCheck = runCommand('pnpm prettier --version');
 if (prettierCheck.success) {
-  console.log(`✅ Prettier is installed (version: ${prettierCheck.output.trim()})`);
+  console.log(
+    `✅ Prettier is installed (version: ${prettierCheck.output.trim()})`
+  );
 } else {
   console.error('❌ Prettier is not installed:', prettierCheck.error);
 }
@@ -91,16 +103,16 @@ console.log('5. Checking CI/CD pipeline configuration...');
 const workflowsDir = path.join(process.cwd(), '.github', 'workflows');
 if (fs.existsSync(workflowsDir)) {
   console.log('✅ .github/workflows directory exists');
-  
+
   const ciWorkflowFile = path.join(workflowsDir, 'ci.yml');
   const cdWorkflowFile = path.join(workflowsDir, 'cd.yml');
-  
+
   if (fs.existsSync(ciWorkflowFile)) {
     console.log('✅ CI workflow file exists');
   } else {
     console.error('❌ CI workflow file does not exist');
   }
-  
+
   if (fs.existsSync(cdWorkflowFile)) {
     console.log('✅ CD workflow file exists');
   } else {
@@ -120,7 +132,7 @@ const configFiles = [
   'pnpm-workspace.yaml',
   'eslint.config.mjs',
   '.prettierrc',
-  '.gitignore'
+  '.gitignore',
 ];
 
 configFiles.forEach(file => {

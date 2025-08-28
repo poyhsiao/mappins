@@ -35,15 +35,15 @@ app.get('/health', (req, res) => {
 // Connect to services
 connectDatabase()
   .then(() => logger.info('Database connected successfully'))
-  .catch((error) => logger.error('Database connection failed:', error));
+  .catch(error => logger.error('Database connection failed:', error));
 
 connectRedis()
   .then(() => logger.info('Redis connected successfully'))
-  .catch((error) => logger.error('Redis connection failed:', error));
+  .catch(error => logger.error('Redis connection failed:', error));
 
 connectRabbitMQ()
   .then(() => logger.info('RabbitMQ connected successfully'))
-  .catch((error) => logger.error('RabbitMQ connection failed:', error));
+  .catch(error => logger.error('RabbitMQ connection failed:', error));
 
 // Error handling middleware
 app.use(errorHandler);

@@ -11,7 +11,11 @@ function runCommand(command) {
     const output = execSync(command, { encoding: 'utf8', cwd: process.cwd() });
     return { success: true, output };
   } catch (error) {
-    return { success: false, error: error.message, output: error.stdout || error.stderr };
+    return {
+      success: false,
+      error: error.message,
+      output: error.stdout || error.stderr,
+    };
   }
 }
 
@@ -38,7 +42,9 @@ if (eslintTest.success) {
     console.log('✅ ESLint is working correctly');
   } else if (eslintFileTest.error) {
     // If there are linting errors, that's expected for our test file
-    console.log('✅ ESLint is working correctly (found linting issues as expected)');
+    console.log(
+      '✅ ESLint is working correctly (found linting issues as expected)'
+    );
   }
 } else {
   console.error('❌ ESLint is not working:', eslintTest.error);
@@ -53,11 +59,15 @@ if (prettierTest.success) {
   console.log(`✅ Prettier version: ${prettierTest.output.trim()}`);
 
   // Test Prettier on a file
-  const prettierFileTest = runCommand('bun prettier --check scripts/test-lint.ts');
+  const prettierFileTest = runCommand(
+    'bun prettier --check scripts/test-lint.ts'
+  );
   if (prettierFileTest.success) {
     console.log('✅ Prettier is working correctly');
   } else {
-    console.log('✅ Prettier is working correctly (found formatting issues as expected)');
+    console.log(
+      '✅ Prettier is working correctly (found formatting issues as expected)'
+    );
   }
 } else {
   console.error('❌ Prettier is not working:', prettierTest.error);

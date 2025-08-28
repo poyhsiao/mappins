@@ -10,7 +10,7 @@ import {
   getUserById,
   createUser,
   updateUser,
-  deleteUser
+  deleteUser,
 } from '@controllers/userController';
 
 const router = express.Router();
